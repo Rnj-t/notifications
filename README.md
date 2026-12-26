@@ -22,6 +22,22 @@ La source Messages/iMessage et l’historique persistant ne sont pas encore impl
 
 > L’environnement de développement actuel ne contient que les Command Line Tools : le moteur `CodeIslandCore` et ses vérifications compilent, mais la cible SwiftUI nécessite Xcode pour ses macros.
 
+## Installateur DMG
+
+La CI produit `CodeIsland-0.1.0-debug.dmg` dans l’artefact **CodeIsland-installer-dmg**. Le DMG contient `Installer Code Island.pkg`, un véritable installateur macOS qui place `CodeIsland.app` dans `/Applications`.
+
+1. Télécharger et ouvrir le DMG.
+2. Double-cliquer sur **Installer Code Island.pkg**.
+3. Suivre les étapes de l’installateur, puis ouvrir Code Island depuis Applications.
+
+L’installateur est signé ad hoc et non notarié : pour un usage personnel, utiliser clic droit → **Ouvrir** si macOS affiche un avertissement.
+
+Pour construire le DMG localement (Xcode requis) :
+
+```sh
+./scripts/package-dmg.sh
+```
+
 ## Configuration Google
 
 1. Créer un projet dans Google Cloud Console.
@@ -58,12 +74,15 @@ Ce menu et ce déclencheur sont compilés uniquement avec le flag `DEBUG`. Le fa
 ## Structure
 
 - `Sources/CodeIslandCore/` — OAuth, client Gmail, polling, extraction OTP, trousseau
-- `Sources/CodeIsland/` — application SwiftUI et menu bar
+- `Sources/CodeIsland/` — application SwiftUI, Dynamic Island et menu bar
 - `Sources/CodeIslandChecks/` — vérifications exécutables sans Xcode
 - `Tests/CodeIslandCoreTests/` — tests unitaires Swift Testing
+- `packaging/` — Info.plist, écrans d’installation, script post-installation
+- `scripts/package-dmg.sh` — construction du `.app`, `.pkg` et `.dmg`
 
 ## Sécurité
 
 - Les jetons OAuth et le Client Secret sont stockés dans le trousseau macOS.
 - Le contenu des emails reste local et n’est envoyé à aucun serveur.
-- Un historique persistant des codes et l’interface Dynamic Island restent à ajouter.
+- Le menu Debug et le faux code ne sont compilés qu’avec le flag `DEBUG`.
+- L’historique persistant des codes et la source Messages restent à ajouter.

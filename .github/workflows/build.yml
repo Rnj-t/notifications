@@ -33,16 +33,18 @@ jobs:
       - name: Run tests
         run: swift test
 
-      - name: Package executable
-        run: |
-          mkdir -p dist
-          BIN_PATH="$(swift build --show-bin-path)"
-          cp "$BIN_PATH/CodeIsland" dist/CodeIsland
-          ditto -c -k --sequesterRsrc --keepParent dist/CodeIsland dist/CodeIsland.zip
+      - name: Build installer DMG
+        env:
+          VERSION: 0.1.0
+          BUILD_NUMBER: ${{ github.run_number }}
+          CONFIGURATION: debug
+        run: ./scripts/package-dmg.sh
 
-      - name: Upload build artifact
+      - name: Upload installer DMG
         uses: actions/upload-artifact@v4
         with:
-          name: CodeIsland-macos
-          path: dist/CodeIsland.zip
+          name: CodeIsland-installer-dmg
+          path: |
+            dist/CodeIsland-*.dmg
+            dist/CodeIsland-*.dmg.sha256
           if-no-files-found: error

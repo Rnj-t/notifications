@@ -1,0 +1,12 @@
+CODE ISLAND — INSTALLATEUR macOS
+================================
+
+1. Double-cliquez sur « Installer Code Island.pkg ».
+2. Suivez les étapes de l'installateur.
+3. Code Island sera installé dans /Applications.
+
+Cette édition de test est compilée en mode Debug et contient le menu Debug
+pour déclencher un faux code Gmail sans connexion réseau.
+
+Le paquet est signé ad hoc et n'est pas notarié. Si macOS bloque l'ouverture,
+utilisez clic droit > Ouvrir.

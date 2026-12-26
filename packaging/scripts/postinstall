@@ -1,0 +1,19 @@
+#!/bin/sh
+set -eu
+
+APP="/Applications/CodeIsland.app"
+
+if [ ! -d "$APP" ]; then
+  echo "Code Island n’a pas été installé dans /Applications." >&2
+  exit 1
+fi
+
+chmod -R u+rwX,go+rX "$APP"
+/usr/bin/touch "$APP"
+
+LSREGISTER="/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister"
+if [ -x "$LSREGISTER" ]; then
+  "$LSREGISTER" -f "$APP" >/dev/null 2>&1 || true
+fi
+
+exit 0

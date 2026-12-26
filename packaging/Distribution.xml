@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<installer-gui-script minSpecVersion="2">
+    <title>Code Island</title>
+    <organization>com.codeisland</organization>
+    <domains enable_localSystem="true" enable_currentUserHome="false" enable_anywhere="false" />
+    <options customize="never" require-scripts="false" hostArchitectures="__ARCH__" />
+    <welcome file="welcome.html" mime-type="text/html" />
+    <readme file="readme.html" mime-type="text/html" />
+    <conclusion file="conclusion.html" mime-type="text/html" />
+    <pkg-ref id="com.codeisland.app" />
+    <choices-outline>
+        <line choice="default">
+            <line choice="com.codeisland.app" />
+        </line>
+    </choices-outline>
+    <choice id="default" />
+    <choice id="com.codeisland.app" visible="false">
+        <pkg-ref id="com.codeisland.app" />
+    </choice>
+    <pkg-ref id="com.codeisland.app" version="__VERSION__" installKBytes="__INSTALL_KB__">#CodeIslandComponent.pkg</pkg-ref>
+</installer-gui-script>
