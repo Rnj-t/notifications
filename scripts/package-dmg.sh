@@ -77,6 +77,9 @@ hdiutil create \
   -format UDZO \
   "$DMG_PATH"
 
-shasum -a 256 "$DMG_PATH" > "$DMG_PATH.sha256"
+(
+  cd "$DIST_DIR"
+  shasum -a 256 "$DMG_NAME.dmg" > "$DMG_NAME.dmg.sha256"
+)
 
 echo "DMG prêt : $DMG_PATH"
