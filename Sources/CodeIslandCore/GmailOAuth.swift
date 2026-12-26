@@ -222,13 +222,20 @@ public actor GmailOAuthClient: AccessTokenProviding {
         try tokenStore.removeToken()
     }
 
-    private func requestToken(parameters: [String: String], existingRefreshToken: String?) async throws -> OAuthToken {
-        var components = URLComponents()
-        components.queryItems = parameters
+    private static func formEncoded(_ parameters: [String: String]) -> Data? {
+        let allowed = CharacterSet(charactersIn: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~")
+        let pairs = parameters
             .sorted { $0.key < $1.key }
-            .map { URLQueryItem(name: $0.key, value: $0.value) }
+            .map { key, value in
+                let encodedKey = key.addingPercentEncoding(withAllowedCharacters: allowed) ?? key
+                let encodedValue = value.addingPercentEncoding(withAllowedCharacters: allowed) ?? value
+                return "\(encodedKey)=\(encodedValue)"
+            }
+        return pairs.joined(separator: "&").data(using: .utf8)
+    }
 
-        guard let body = components.percentEncodedQuery?.data(using: .utf8) else {
+    private func requestToken(parameters: [String: String], existingRefreshToken: String?) async throws -> OAuthToken {
+        guard let body = Self.formEncoded(parameters) else {
             throw GmailOAuthError.invalidConfiguration
         }
 
