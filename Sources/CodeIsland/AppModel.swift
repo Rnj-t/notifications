@@ -294,6 +294,25 @@ final class AppModel: ObservableObject {
             .map { $0 }
     }
 
+    #if DEBUG
+    func triggerDebugGmailCode() {
+        let now = Date()
+        let code = DetectedCode(
+            id: "debug-\(UUID().uuidString)",
+            code: "482913",
+            formattedCode: "482 913",
+            source: .gmail,
+            sender: "GitHub (démo)",
+            subject: "Test Dynamic Island — aucun vrai email",
+            receivedAt: now,
+            detectedAt: now,
+            expiresAt: now.addingTimeInterval(600),
+            confidence: 1.0
+        )
+        receiveCodes([code])
+    }
+    #endif
+
     private func handlePollingError(_ error: Error) {
         lastError = error.localizedDescription
         if let oauthError = error as? GmailOAuthError {

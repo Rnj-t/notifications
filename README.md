@@ -46,6 +46,15 @@ Les tests Swift Testing dans `Tests/` sont prévus pour Xcode :
 swift test
 ```
 
+## Tester la Dynamic Island sans Gmail
+
+1. Lancer l’application en configuration **Debug** (Xcode ou artefact de build).
+2. Dans l’icône de la barre de menus **Code Island**, ouvrir **Debug → Déclencher un faux code Gmail**.
+3. L’îlot s’ouvre avec le code `482 913`, marqué **GitHub (démo)**. Tester **Copier**, l’état « Code copié », puis le repli automatique après 8 s.
+4. **Debug → Fermer l’îlot** masque immédiatement le panneau.
+
+Ce menu et ce déclencheur sont compilés uniquement avec le flag `DEBUG`. Le faux code n’appelle pas Gmail, ne modifie pas le `historyId` et n’est pas persisté.
+
 ## Structure
 
 - `Sources/CodeIslandCore/` — OAuth, client Gmail, polling, extraction OTP, trousseau

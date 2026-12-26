@@ -56,6 +56,21 @@ struct MenuBarView: View {
         }
         .disabled(model.connectionState != .connected || model.isBusy)
 
+        #if DEBUG
+        Divider()
+
+        Menu {
+            Button("Déclencher un faux code Gmail") {
+                model.triggerDebugGmailCode()
+            }
+            Button("Fermer l’îlot") {
+                model.islandController.clear()
+            }
+        } label: {
+            Label("Debug", systemImage: "ladybug")
+        }
+        #endif
+
         Divider()
 
         Button("Quitter Code Island") {
