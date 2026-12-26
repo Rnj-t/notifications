@@ -4,6 +4,7 @@ import SwiftUI
 @main
 @MainActor
 struct CodeIslandApp: App {
+    @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @StateObject private var model = AppModel()
 
     var body: some Scene {
@@ -21,6 +22,13 @@ struct CodeIslandApp: App {
             Label("Code Island", systemImage: "rectangle.inset.top.and.bottom")
         }
         .menuBarExtraStyle(.menu)
+    }
+}
+
+@MainActor
+final class AppDelegate: NSObject, NSApplicationDelegate {
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        NSApp.setActivationPolicy(.accessory)
     }
 }
 

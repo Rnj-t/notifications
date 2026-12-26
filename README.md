@@ -10,8 +10,9 @@ Squelette macOS pour récupérer les codes de vérification reçus par Gmail et 
 - Extraction OTP locale avec score de confiance et filtrage des promotions / numéros de suivi
 - Interface SwiftUI de connexion et liste des codes détectés
 - Menu bar macOS
+- Dynamic Island flottante : `NSPanel` non-activant au niveau de la barre de menus, code détecté, copie en un clic, empilement des codes et repli automatique après 8 s
 
-La Dynamic Island flottante et la source Messages ne sont pas encore implémentées.
+La source Messages/iMessage et l’historique persistant ne sont pas encore implémentés.
 
 ## Prérequis
 

@@ -21,6 +21,8 @@ final class AppModel: ObservableObject {
     @Published var isBusy: Bool = false
     @Published var lastError: String?
 
+    let islandController = IslandController()
+
     private let configurationStore: KeychainGmailConfigurationStore
     private let tokenStore: KeychainTokenStore
     private let historyStore: UserDefaultsGmailSyncStateStore
@@ -176,6 +178,7 @@ final class AppModel: ObservableObject {
         UserDefaults.standard.removeObject(forKey: Self.accountEmailKey)
         accountEmail = nil
         recentCodes = []
+        islandController.clear()
         connectionState = .disconnected
         lastError = nil
     }
@@ -282,6 +285,9 @@ final class AppModel: ObservableObject {
         guard !codes.isEmpty else { return }
         let existingIDs = Set(recentCodes.map(\.id))
         let newCodes = codes.filter { !existingIDs.contains($0.id) }
+        guard !newCodes.isEmpty else { return }
+
+        islandController.present(newCodes)
         recentCodes = (newCodes + recentCodes)
             .sorted { $0.detectedAt > $1.detectedAt }
             .prefix(20)
